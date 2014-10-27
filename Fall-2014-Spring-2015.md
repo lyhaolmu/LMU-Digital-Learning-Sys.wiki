@@ -27,9 +27,9 @@ Thus, we need to use one computer in our lab as server and create database in th
     * (This database will store the username and password for every visitor to our web site)
 
 #### Week end by Nov/14/2014
-* Complete building the float windows for the explanations and codes
+* Complete building the float windows for the explanations and codes;
   *　Based on the current edition, float windows for explaining the software and the algorithm are inserted.
-　*  New web pages might be added according to the contents
+　*  New web pages might be added according to the contents.
 
 #### Week end by Nov/21/2014
 * Complete building the function of recording user data
