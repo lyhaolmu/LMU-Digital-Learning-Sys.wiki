@@ -16,9 +16,10 @@
 #### Week end by Oct/24/2014
 * Literature review 3 and summary-- how to investigate students’ performance.
 1.	By inserting login and register function, users’ data will be kept by the index of users’ names.
-Thus, we need to use one computer in our lab as server and create database in the MYSQL;
+ * Thus, we need to use one computer in our lab as server and create database in the MYSQL;
 2.	Once the user login, it will be regarded as the starting point for data being recorded.
-3.	The log file can be recorded by every one\two\five minutes(s), depending on our software(How often there might be an action from the user). This will be adjusted after the additional contents are added to the software.
+3.	The log file can be recorded by every one\two\five minutes(s), depending on our software(How often there might be an action from the user).
+  * This will be adjusted after the additional contents are added to the software.
 
 #### Week end by Oct/31/2014
 * Complete building the login page:
