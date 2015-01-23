@@ -74,11 +74,12 @@ I learnt the general  idea about architectural pattern for implementing user int
 
     * Associate "StudentLog" with "User" by the "Foreign Key" field.
     * Be sure to adjust these two modification to the project in order to make the rewritten model validate:
-        * Import "User" model into "models.py" because my model "StudentLog" now is associated to the build-in model "User". It can be done by add ```from django.contrib.auth.models import User```.
-        * Be sure to register the model in "admin.py" (in the same apps folder where the models.py is placed) if the model name is changed or new model is created. 
-        ```from UserLog.models import StudentLog
-           admin.site.register(StudentLog)
-        ```
+        * Import "User" model into "models.py" because my model "StudentLog" now is associated to the build-in model "User". It can be done by adding 
+          "```from django.contrib.auth.models import User```".
+        * Be sure to register the model in "admin.py" (in the same apps folder where the models.py is placed) if the model name is changed or new model is created. This can be done by adding
+          "```from UserLog.models import StudentLog
+           admin.site.register(StudentLog)```" 
+
 
 #### Weed end by Jan/9/2014
 * Extend User Creation Form. The default user creation form only displays username and password. I need the email address, first name and the last name besides username and password. I follow the tutorial video from [Mike Hibbert](https://www.youtube.com/watch?v=xaPHSlTmg1s).
