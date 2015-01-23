@@ -51,17 +51,17 @@ I learnt the general  idea about architectural pattern for implementing user int
 #### Weed end by Jan/2/2014
 * Replace the default template path for "Log In" and "Log Out" module(the default should be in the folder named "registration") within "template" folder. This can be done by modifying two parts:
   1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
-```
- (r'^accounts/login/$', login, {'template_name': 'login.html'}),
- (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
-```
+   ```
+   (r'^accounts/login/$', login, {'template_name': 'login.html'}),
+   (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
+   ```
   2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
-```
-TEMPLATE_DIRS = (
-    os.path.join(BASE_DIR, 'templates'),
-    os.path.join(BASE_DIR, 'WebPage/templates'),
-)
-```
+   ```
+   TEMPLATE_DIRS = (
+       os.path.join(BASE_DIR, 'templates'),
+       os.path.join(BASE_DIR, 'WebPage/templates'),
+   )
+   ```
 #### Weed end by Jan/9/2014
 #### Spring term invite students to use the software
 
