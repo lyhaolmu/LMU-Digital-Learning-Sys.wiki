@@ -41,27 +41,31 @@ I learnt the general  idea about architectural pattern for implementing user int
 * Designing the model based on SVM?
 
 #### Weed end by Dec/19/2014
-* Completed two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes". 
-* Learnt basic python and css and HTML of front-end from "Codeacademy.com" as complement.
+* Complete two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes". 
+* Learn basic python and css and HTML of front-end from "Codeacademy.com" as complement.
 
 #### Weed end by Dec/26/2014
-* Built up the contents in the "Concept" section
-* Learnt basic Javascript for an interactive webpage from "Codeacademy.com".
+* Build up the contents in the "Concept" section
+* Learn basic Javascript for an interactive webpage from "Codeacademy.com".
 
 #### Weed end by Jan/2/2014
 * Replace the default template path for "Log In" and "Log Out" module(the default should be in the folder named "registration") within "template" folder. This can be done by modifying two parts:
-  1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
-   ```
-   (r'^accounts/login/$', login, {'template_name': 'login.html'}),
-   (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
-   ```
-  2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
-   ```
-   TEMPLATE_DIRS = (
-       os.path.join(BASE_DIR, 'templates'),
-       os.path.join(BASE_DIR, 'WebPage/templates'),
-   )
-   ```
+    1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
+     ```
+     (r'^accounts/login/$', login, {'template_name': 'login.html'}),
+     (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
+     ```
+    2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
+    ```
+    TEMPLATE_DIRS = (
+        os.path.join(BASE_DIR, 'templates'),
+        os.path.join(BASE_DIR, 'WebPage/templates'),
+    )
+    ```
+* Fix the problem of "login_required". The problem is that the page will be directed to the "log in" page after a new user successfully registers. The correct logic should direct the new user to the navigation page after he registers for the first time. The reason for this is that I failed to authorize the newly registered user in the "register" of "views.py". This is solved by adding "authenticate" function in the "register" view.
+
+* Fix the problem of visible password in "log in" page. In the template "login.html", replace ```<input type="text"> ``` with ```<input type="password">``` will make password invisible.
+
 #### Weed end by Jan/9/2014
 #### Spring term invite students to use the software
 
