@@ -35,7 +35,35 @@
 #### Week end by Nov/21/2014
 * Complete building the function of recording user data
 
+
+I learnt the general  idea about architectural pattern for implementing user interface, which are Model--Viewer--Controller(MVC). This  concept helps me to organize and design my webpages.
 #### Week end by Dec/12/2014
 * Designing the model based on SVM?
 
+#### Weed end by Dec/19/2014
+* Completed two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes". 
+* Learnt basic python and css and HTML of front-end from "Codeacademy.com" as complement.
+
+#### Weed end by Dec/26/2014
+* Built up the contents in the "Concept" section
+* Learnt basic Javascript for an interactive webpage from "Codeacademy.com".
+
+#### Weed end by Jan/2/2014
+* Replace the default template path for "Log In" and "Log Out" module(the default should be in the folder named "registration") within "template" folder. This can be done by modifying two parts:
+  1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
+```
+ (r'^accounts/login/$', login, {'template_name': 'login.html'}),
+ (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
+```
+  2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
+```
+TEMPLATE_DIRS = (
+    os.path.join(BASE_DIR, 'templates'),
+    os.path.join(BASE_DIR, 'WebPage/templates'),
+)
+```
+#### Weed end by Jan/9/2014
 #### Spring term invite students to use the software
+
+#### Weed end by Jan/23/2015
+Research the definition of "active" and "inactive" user activity.
