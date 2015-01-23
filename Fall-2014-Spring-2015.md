@@ -57,18 +57,60 @@ I learnt the general  idea about architectural pattern for implementing user int
      (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
      ```
     2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
-    ```
-    TEMPLATE_DIRS = (
-        os.path.join(BASE_DIR, 'templates'),
-        os.path.join(BASE_DIR, 'WebPage/templates'),
-    ) 
-    ```
+     ```
+     TEMPLATE_DIRS = (
+         os.path.join(BASE_DIR, 'templates'),
+         os.path.join(BASE_DIR, 'WebPage/templates'),
+     ) 
+     ```
 * Fix the problem of "login_required". The problem is that the page will be directed to the "log in" page after a new user successfully registers. The correct logic should direct the new user to the navigation page after he registers for the first time. The reason for this is that I failed to authorize the newly registered user in the "register" of "views.py". This is solved by adding "authenticate" function in the "register" view.
 
 * Fix the problem of visible password in "log in" page. In the template "login.html", replace ```<input type="text"> ``` with ```<input type="password">``` will make password invisible.
 
-* Rewrite the model for users. 
+* Rewrite the model for users. "StudentLog" will keep the log files associated to the build-in model "User".
+    * Every time the model is changed, we should rerun the following commands,
+        * ```python manage.py makemigrations``` to create migrations for those changes
+        * ```python manage.py migrate``` to apply those changes to the database. [Django 1.7 Tutorial](https://docs.djangoproject.com/en/1.7/intro/tutorial01/)
+
+    * Associate "StudentLog" with "User" by the "Foreign Key" field.
+    * Be sure to adjust these two modification to the project in order to make the rewritten model validate:
+        * Import "User" model into "models.py" because my model "StudentLog" now is associated to the build-in model "User". It can be done by add ```from django.contrib.auth.models import User```.
+        * Be sure to register the model in "admin.py" (in the same apps folder where the models.py is placed) if the model name is changed or new model is created. 
+        ```from UserLog.models import StudentLog
+           admin.site.register(StudentLog)
+        ```
+
 #### Weed end by Jan/9/2014
+* Extend User Creation Form. The default user creation form only displays username and password. I need the email address, first name and the last name besides username and password. I follow the tutorial video from [Mike Hibbert](https://www.youtube.com/watch?v=xaPHSlTmg1s).
+    * My extended form is attached here:
+      ```
+      from django import forms
+      from django.contrib.auth.models import User
+      from django.contrib.auth.forms import UserCreationForm
+
+      class MyRegistrationForm(UserCreationForm):
+          email = forms.EmailField(required = True)
+          first_name = forms.CharField(required=True)
+          last_name = forms.CharField(required=True)
+
+      class Meta:
+          model = User
+          fields = ('username', 'first_name', 'last_name', 'email', 'password1', 'password2')
+
+      def save(self, commit = True):
+          user = super(MyRegistrationForm, self).save(commit = False)
+          user.email = self.cleaned_data['email']
+          user.first_name = self.cleaned_data['first_name']
+          user.last_name = self.cleaned_data['last_name']
+
+          if commit:
+              user.save()
+          return user
+       ```
+    * Be sure to adjust the following two modifications to the project in order to use the new form "```MyRegistrationForm```".
+        * Import this new form into the "```views.py```" where the new form is used;
+        * Replace the "```UserCreationForm```" with "```MyRegistrationForm```".
+
 #### Spring term invite students to use the software
 
 #### Weed end by Jan/23/2015
