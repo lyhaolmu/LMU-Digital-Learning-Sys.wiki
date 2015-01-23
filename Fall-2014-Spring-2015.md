@@ -57,6 +57,7 @@ I learnt the general  idea about architectural pattern for implementing user int
      (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
      ```
     2. In the "settings.py", make sure the searching paths for the application templates are added to the "TEMPLATE_DIRS".  To be more easily maintained, relative paths are used instead of absolute paths. The format is similar to:
+     
      ```
      TEMPLATE_DIRS = (
          os.path.join(BASE_DIR, 'templates'),
@@ -75,10 +76,12 @@ I learnt the general  idea about architectural pattern for implementing user int
     * Associate "StudentLog" with "User" by the "Foreign Key" field.
     * Be sure to adjust these two modification to the project in order to make the rewritten model validate:
         * Import "User" model into "models.py" because my model "StudentLog" now is associated to the build-in model "User". It can be done by adding 
-          "```from django.contrib.auth.models import User```".
+          
+            "```from django.contrib.auth.models import User```".
         * Be sure to register the model in "admin.py" (in the same apps folder where the models.py is placed) if the model name is changed or new model is created. This can be done by adding
-          "```from UserLog.models import StudentLog
-           admin.site.register(StudentLog)```" 
+
+            "```from UserLog.models import StudentLog
+                admin.site.register(StudentLog)       ```" 
 
 
 #### Weed end by Jan/9/2014
@@ -112,6 +115,12 @@ I learnt the general  idea about architectural pattern for implementing user int
         * Import this new form into the "```views.py```" where the new form is used;
         * Replace the "```UserCreationForm```" with "```MyRegistrationForm```".
 
+* Reorganize the project layout
+    * The project layout should have been set at the very beginning before building up the website. But since I didn't have a good understanding of django project and apps until this week, I just realized that I need to reorganize my project layout(separating those codes which implement a relatively independent function). I did a bit of research about django project layout and found [Frank Wiles](http://www.revsys.com/blog/2014/nov/21/recommended-django-project-layout/)'s is helpful to me. 
+
+
+
+#### Weed end by Jan/16/2015
 #### Spring term invite students to use the software
 
 #### Weed end by Jan/23/2015
