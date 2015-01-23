@@ -51,6 +51,7 @@ I learnt the general  idea about architectural pattern for implementing user int
 #### Weed end by Jan/2/2014
 * Replace the default template path for "Log In" and "Log Out" module(the default should be in the folder named "registration") within "template" folder. This can be done by modifying two parts:
     1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
+     
      ```
      (r'^accounts/login/$', login, {'template_name': 'login.html'}),
      (r'^accounts/logout/$', logout, {'template_name': 'logged_out.html'}),
@@ -60,12 +61,13 @@ I learnt the general  idea about architectural pattern for implementing user int
     TEMPLATE_DIRS = (
         os.path.join(BASE_DIR, 'templates'),
         os.path.join(BASE_DIR, 'WebPage/templates'),
-    )
+    ) 
     ```
 * Fix the problem of "login_required". The problem is that the page will be directed to the "log in" page after a new user successfully registers. The correct logic should direct the new user to the navigation page after he registers for the first time. The reason for this is that I failed to authorize the newly registered user in the "register" of "views.py". This is solved by adding "authenticate" function in the "register" view.
 
 * Fix the problem of visible password in "log in" page. In the template "login.html", replace ```<input type="text"> ``` with ```<input type="password">``` will make password invisible.
 
+* Rewrite the model for users. 
 #### Weed end by Jan/9/2014
 #### Spring term invite students to use the software
 
