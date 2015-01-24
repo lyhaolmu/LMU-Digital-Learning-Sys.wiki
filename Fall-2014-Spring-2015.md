@@ -7,25 +7,25 @@
 #### Week end by Oct/10/2014
 * Create timeline for the project.
 * Search the following problems:
-  * Where to put the start point in the codes indicating that the software is begun to be used is reasonable;
-  * How to know whether users go away for other issues or still learn between two recorded time;
-  * Any other aspects that are used by researchers to evaluate user's performance involving a digital learning environment;
-  * How to implement the function that codes can be modified by high-level users in a pop-up windows while they play the software;
+    * Where to put the start point in the codes indicating that the software is begun to be used is reasonable;
+    * How to know whether users go away for other issues or still learn between two recorded time;
+    * Any other aspects that are used by researchers to evaluate user's performance involving a digital learning environment;
+    * How to implement the function that codes can be modified by high-level users in a pop-up windows while they play the software;
 * Write down any questions come to mind and prepare for the meet with professionals in two weeks
 
 #### Week end by Oct/24/2014
-* Literature review 3 and summary-- how to investigate students’ performance.
-1.	By inserting login and register function, users’ data will be kept by the index of users’ names.
- * Thus, we need to use one computer in our lab as server and create database in the MYSQL;
-2.	Once the user login, it will be regarded as the starting point for data being recorded.
-3.	The log file can be recorded by every one\two\five minutes(s), depending on our software(How often there might be an action from the user).
-  * This will be adjusted after the additional contents are added to the software.
+* Literature review 3 and summary-- How to investigate students’ performance.
+    1.	By inserting login and register function, users’ data will be kept by the index of users’ names.
+        * Thus, we need to use one computer in our lab as server and need to use database. (MYSQL?)
+    2.	Once the user login, it will be regarded as the starting point for data being recorded.
+    3.	The log file can be recorded by every one\two\five minutes(s), depending on our software(How often there might be an action from the user).
+        * This will be adjusted after the additional contents are added to the software.
 
 #### Week end by Oct/31/2014
 * Complete building the login page:
     * HTML code for the home page is done;
 * Create a database in the MySQL
-    * (This database will store the username and password for every visitor to our web site)
+    * (This database will store the username and password for every visitor to our website)
 
 #### Week end by Nov/14/2014
 * Complete building the float windows with explanations for the conceptual clustering simulation tool;
@@ -43,6 +43,7 @@
 
 #### Week end by Dec/5/2014
 * Set up database sqlite3;
+* Learn to use django admin;
 * Learn to manage static files in django, including images, css and js. I follow the [Django 1.7 tutorial of managing static files](https://docs.djangoproject.com/en/1.7/howto/static-files/). One thing should be paid attention to:
     * This strategy is suitable for development only. Not suitable for production.
 * Complete functions for user registration and user login;
@@ -53,11 +54,23 @@
 * Complete building the website framework by using Django.
 
 #### Weed end by Dec/19/2014
-* Complete two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes";
+* Complete logging out function;
+* Complete the front-end for logging out page and the navigation page;
+    * User will be directed to navigation page after logging in. 
+    * The navigation page displays five parts--"Concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes";
+        * "Concept" is planed to show basic knowledge related to COBWEB;
+        * "Class Diagram" is planed to show the class diagram of COBWEB; 
+            * Plan to make it animate -- each class should be able to direct users to the corresponding codes.
+        * "Sequence Diagram" is planed to show the sequence diagram of COBWEB; 
+            * Plan to make it animate -- similar to the class diagram.
+        * "Simulation" corresponds to the conceptual clustering simulation tool;
+        * "Codes" is planed to show the source codes of COBWEB;
+            * Plan to make it dynamic -- the codes should be able to be modified by advanced users here and this page should be able to display the changes accordingly.
 * Learn basic python and css and HTML of front-end from "Codeacademy.com" as complement.
 
 #### Weed end by Dec/26/2014
-* Build up the contents in the "Concept" section;
+* Complete the framework of "Concept";
+* Partly complete the contents in the "Concept" section;
 * Learn basic Javascript for an interactive webpage from "Codeacademy.com".
 
 #### Weed end by Jan/2/2014
