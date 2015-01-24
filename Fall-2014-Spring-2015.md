@@ -28,24 +28,36 @@
     * (This database will store the username and password for every visitor to our web site)
 
 #### Week end by Nov/14/2014
-* Complete building the float windows for the explanations and codes;
+* Complete building the float windows with explanations for the conceptual clustering simulation tool;
     * Based on the current edition, float windows for explaining the software and the algorithm are inserted.
     * New web pages might be added according to the contents.
 
 #### Week end by Nov/21/2014
-* Complete building the function of recording user data
+* Decide to use Django to build website. Start to learn Django from the easiest tutorial [Django Book](http://www.djangobook.com/en/2.0/index.html);
+*  Learn the Model--Viewer--Controller(MVC) architectural pattern that Django follows;
+*  Learn basic "views"  "URLconfs" "templates"  "models" and "forms"; 
+*  Complete the exercises from the tutorial about models, views and templates.
+
+#### Week end by Nov/28/2014
 
 
-I learnt the general  idea about architectural pattern for implementing user interface, which are Model--Viewer--Controller(MVC). This  concept helps me to organize and design my webpages.
+#### Week end by Dec/5/2014
+* Set up database sqlite3;
+* Learn to manage static files in django, including images, css and js. I follow the [Django 1.7 tutorial of managing static files](https://docs.djangoproject.com/en/1.7/howto/static-files/). One thing should be paid attention to:
+    * This strategy is suitable for development only. Not suitable for production.
+* Complete functions for user registration and user login;
+* Complete the front-end for registrations page and login page;
+* Integrate the conceptual clustering simulation tool to the website. The tool can only be accessible for authenticated users by using the django decorator "```@login_required```".
+
 #### Week end by Dec/12/2014
-* Designing the model based on SVM?
+* Complete building the website framework by using Django.
 
 #### Weed end by Dec/19/2014
-* Complete two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes". 
+* Complete two parts this week--Logging out function and the navigation page after logging in. The navigation page displays five parts--"concept", "Class Diagram", "Sequence Diagram", "Simulation" and "Codes";
 * Learn basic python and css and HTML of front-end from "Codeacademy.com" as complement.
 
 #### Weed end by Dec/26/2014
-* Build up the contents in the "Concept" section
+* Build up the contents in the "Concept" section;
 * Learn basic Javascript for an interactive webpage from "Codeacademy.com".
 
 #### Weed end by Jan/2/2014
@@ -116,12 +128,13 @@ I learnt the general  idea about architectural pattern for implementing user int
         * Replace the "```UserCreationForm```" with "```MyRegistrationForm```".
 
 * Reorganize the project layout
-    * The project layout should have been set at the very beginning before building up the website. But since I didn't have a good understanding of django project and apps until this week, I just realized that I need to reorganize my project layout(separating those codes which implement a relatively independent function). I did a bit of research about django project layout and found [Frank Wiles](http://www.revsys.com/blog/2014/nov/21/recommended-django-project-layout/)'s is helpful to me. 
-
-
+    * The project layout should have been set at the very beginning before building up the website. I kept working on my original layout until this week when I realized that I need to reorganize my project to be more logic(separating those codes which implement a relatively independent function. This is the idea of making apps reusable from Django). I did a bit of research about django project layout and found [Frank Wiles](http://www.revsys.com/blog/2014/nov/21/recommended-django-project-layout/)'s is helpful to me. 
+    * Reorganize project layout in the middle is risky. I don't suggest it unless you have to.
 
 #### Weed end by Jan/16/2015
-#### Spring term invite students to use the software
+* Building up the pages of "Class Diagram" and "Sequence Diagram"; 
+* Add navigation bar for the simulation part.
 
 #### Weed end by Jan/23/2015
-Research the definition of "active" and "inactive" user activity.
+* Add and animate explanations for the "Concept" part;
+* Research the definition of "active" and "inactive" user activity.
