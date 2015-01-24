@@ -39,7 +39,7 @@
 *  Complete the exercises from the tutorial about models, views and templates.
 
 #### Week end by Nov/28/2014
-
+* Learn Django Users, Sessions and Registration;
 
 #### Week end by Dec/5/2014
 * Set up database sqlite3;
@@ -51,7 +51,8 @@
 * Integrate the conceptual clustering simulation tool to the website. The tool can only be accessible for authenticated users by using the django decorator "```@login_required```".
 
 #### Week end by Dec/12/2014
-* Complete building the website framework by using Django.
+* Build models for users.
+    * Create "StudentFile" and "StudentLog" for users.
 
 #### Weed end by Dec/19/2014
 * Complete logging out function;
@@ -73,7 +74,7 @@
 * Partly complete the contents in the "Concept" section;
 * Learn basic Javascript for an interactive webpage from "Codeacademy.com".
 
-#### Weed end by Jan/2/2014
+#### Weed end by Jan/2/2015
 * Replace the default template path for "Log In" and "Log Out" module(the default should be in the folder named "registration") within "template" folder. This can be done by modifying two parts:
     1. In the "url.py", the templates for "login" and "logout" should be specified or the system will search the templates within the "registration" folder under the "templates" folder. The "template_name" is the keyword that should be added and the format is similar to:
      
@@ -109,7 +110,7 @@
                 admin.site.register(StudentLog)       ```" 
 
 
-#### Weed end by Jan/9/2014
+#### Weed end by Jan/9/2015
 * Extend User Creation Form. The default user creation form only displays username and password. I need the email address, first name and the last name besides username and password. I follow the tutorial video from [Mike Hibbert](https://www.youtube.com/watch?v=xaPHSlTmg1s).
     * My extended form is attached here:
       ```
